@@ -957,15 +957,15 @@ const server = http.createServer(async (req, res) => {
   }
 
   // 根路由: /
-  if (urlPath === '/') {
+  if (urlPath === '/' || urlPath === '') {
     try {
       const filePath = path.join(__dirname, 'index.html');
       const data = await fs.promises.readFile(filePath, 'utf8');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(data);
     } catch (err) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      res.end("Hello world!<br><br>You can access /{SUB_PATH}(Default: /sub) to get your nodes!");
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end("Not Found");
     }
     return;
   }
