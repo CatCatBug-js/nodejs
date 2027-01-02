@@ -959,7 +959,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Clash / Mihomo 订阅路由，base64 编码输出
+  // Clash / Mihomo 订阅路由
   if (urlPath === '/cvc' || urlPath === '/cvc.yaml') {
     const clashConfig = buildClashConfig({
       uuid: UUID,
@@ -974,11 +974,11 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     res.writeHead(200, {
-      'Content-Type': 'text/plain; charset=utf-8',
+      'Content-Type': 'text/yaml; charset=utf-8',
       'Cache-Control': 'no-store',
-      'Content-Disposition': 'inline; filename="cvc.txt"'
+      'Content-Disposition': 'inline; filename="cvc.yaml"'
     });
-    res.end(Buffer.from(clashConfig, 'utf8').toString('base64'));
+    res.end(clashConfig);
     return;
   }
 
